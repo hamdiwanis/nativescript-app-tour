@@ -114,7 +114,7 @@
   position: absolute;
   width: 74%;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 23%; /* the logo box: rx 92 of 400 */
   border: 3px solid #4fb406;
   opacity: 0;
   animation: pulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
