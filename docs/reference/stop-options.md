@@ -11,8 +11,8 @@
 | `titleTextSize` | `number` | `24` | sp / pt |
 | `titleTextColor` | `string` | `#ffffff` | |
 | `descriptionTextSize` | `number` | `16` | sp / pt |
-| `descriptionTextColor` | `string` | `#e3f99c` | Also the counter and text buttons |
-| `outerCircleColor` | `string` | `#4f6b00` | The big circle; also the Next button's text |
+| `descriptionTextColor` | `string` | `#c8ff7a` | Also the counter and text buttons |
+| `outerCircleColor` | `string` | `#037a33` | The big circle; also the Next button's text |
 | `outerCircleOpacity` | `number` | `0.96` | 0 to 1 |
 | `outerCircleRadius` | `number` | `0` (fit) | DIPs |
 | `innerCircleColor` | `string` | `#ffffff` | The shape around the target; also the Next button |

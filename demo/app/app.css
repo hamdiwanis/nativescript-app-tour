@@ -1,6 +1,6 @@
 /* Demo app: the logo's greens. */
 Page {
-  background-color: #f6f8f1;
+  background-color: #f3f8f2;
   color: #1b1f27;
   font-size: 15;
 }
@@ -10,14 +10,14 @@ Page {
 .h1 {
   font-size: 30;
   font-weight: bold;
-  color: #142000;
+  color: #002a10;
 }
 .avatar {
   width: 44;
   height: 44;
   border-radius: 22;
-  background-color: #84bd00;
-  color: #142000;
+  background-color: #4fb406;
+  color: #002a10;
   font-weight: bold;
   text-align: center;
   vertical-align: middle;
@@ -28,7 +28,7 @@ Page {
   border-radius: 12;
   background-color: #ffffff;
   border-width: 1;
-  border-color: #e6e8df;
+  border-color: #e2ebe3;
   color: #8b9286;
 }
 .card {
@@ -37,7 +37,7 @@ Page {
   border-radius: 14;
   background-color: #ffffff;
   border-width: 1;
-  border-color: #e6e8df;
+  border-color: #e2ebe3;
 }
 .card-title {
   font-weight: bold;
@@ -51,7 +51,7 @@ Page {
   margin: 18 20 4 20;
   font-size: 13;
   font-weight: bold;
-  color: #4f6b00;
+  color: #037a33;
   text-transform: uppercase;
   letter-spacing: 0.08;
 }
@@ -59,22 +59,22 @@ Page {
   margin: 4 20;
   padding: 12 16;
   border-radius: 12;
-  background-color: #628200;
+  background-color: #2a8f00;
   color: #ffffff;
   font-weight: bold;
   text-transform: none;
   text-align: left;
 }
 .tour-btn.alt {
-  background-color: #e3f99c;
-  color: #314a00;
+  background-color: #dcf5d0;
+  color: #006427;
 }
 .log {
   margin: 8 20 96 20;
   padding: 12 14;
   border-radius: 12;
-  background-color: #12170a;
-  color: #c6ec6a;
+  background-color: #0a1510;
+  color: #b4ee6a;
   font-family: monospace;
   font-size: 12;
 }
@@ -83,7 +83,7 @@ Page {
   height: 60;
   margin: 0 20 16 0;
   border-radius: 30;
-  background-color: #628200;
+  background-color: #2a8f00;
   color: #ffffff;
   font-size: 30;
   text-align: center;
@@ -94,7 +94,7 @@ Page {
   padding: 10 0 6 0;
   background-color: #ffffff;
   border-top-width: 1;
-  border-top-color: #e6e8df;
+  border-top-color: #e2ebe3;
 }
 .tab {
   text-align: center;
@@ -102,7 +102,7 @@ Page {
   color: #6b7267;
 }
 .tab.on {
-  color: #4f6b00;
+  color: #037a33;
   font-weight: bold;
 }
 .bars {
@@ -112,17 +112,17 @@ Page {
   border-radius: 14;
   background-color: #ffffff;
   border-width: 1;
-  border-color: #e6e8df;
+  border-color: #e2ebe3;
 }
 .bar {
   border-radius: 4;
-  background-color: #84bd00;
+  background-color: #4fb406;
   margin: 0 4;
   vertical-align: bottom;
 }
 .modal {
   padding: 24 0;
-  background-color: #f6f8f1;
+  background-color: #f3f8f2;
 }
 .modal .h1 {
   margin: 0 20 12 20;

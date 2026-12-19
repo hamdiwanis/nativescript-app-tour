@@ -7,12 +7,12 @@ Every stop can set its own colours and sizes. All options are optional.
   view: page.getViewById('compose'),
   title: 'Write',
   description: 'Start a new message.',
-  outerCircleColor: '#e3f99c',
+  outerCircleColor: '#c8ff7a',
   outerCircleOpacity: 1,
-  titleTextColor: '#142000',
-  descriptionTextColor: '#314a00',
-  innerCircleColor: '#84bd00',
-  rippleColor: '#314a00',
+  titleTextColor: '#002a10',
+  descriptionTextColor: '#006427',
+  innerCircleColor: '#4fb406',
+  rippleColor: '#006427',
 }
 ```
 
@@ -26,7 +26,7 @@ Set options once instead of on every stop. Three layers, each overriding the nex
 
 ```ts
 // 1. App-wide, for every tour (e.g. in app.ts)
-AppTour.defaults = { outerCircleColor: '#314a00', titleTextSize: 22 };
+AppTour.defaults = { outerCircleColor: '#006427', titleTextSize: 22 };
 
 // 2. For one tour
 const tour = new AppTour(stops);

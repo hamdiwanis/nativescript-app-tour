@@ -28,7 +28,7 @@
                                 <rect key="frame" x="0.0" y="150" width="375" height="512"/>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.953" green="0.973" blue="0.949" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="s1z-aa-wYv" secondAttribute="trailing" id="4Rf-kf-vql"/>
                             <constraint firstAttribute="bottom" secondItem="wtH-rr-YfP" secondAttribute="bottom" id="5CS-At-4ka"/>
@@ -48,6 +48,6 @@
     </scenes>
     <resources>
         <image name="LaunchScreen.AspectFill" width="768" height="1024"/>
-        <image name="LaunchScreen.Center" width="384" height="512"/>
+        <image name="LaunchScreen.Center" width="120" height="120"/>
     </resources>
 </document>

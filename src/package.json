@@ -1,6 +1,6 @@
 {
   "name": "nativescript-app-tour",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Spotlight tours for NativeScript apps on Android and iOS, with no native dependencies.",
   "main": "index",
   "types": "index.d.ts",

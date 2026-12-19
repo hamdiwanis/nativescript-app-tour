@@ -26,7 +26,7 @@ export default defineConfig({
       { text: 'Guide', link: '/getting-started', activeMatch: '^/(getting-started|guide/)' },
       { text: 'Reference', link: '/reference/app-tour', activeMatch: '^/reference/' },
       {
-        text: 'v5.0.0',
+        text: 'v5.0.1',
         items: [
           { text: 'Changelog', link: '/project/changelog' },
           { text: 'Upgrading from 4.x', link: '/project/migration' },

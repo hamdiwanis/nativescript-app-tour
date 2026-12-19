@@ -25,7 +25,7 @@
 
 ## Behaviour changes
 
-- **New default look:** the logo's greens (`#4f6b00` circle, `#e3f99c` description) instead of black, title 24 / description 16 instead of 25 / 20. Set `AppTour.defaults` to restore the old look:
+- **New default look:** the logo's greens (`#037a33` circle, `#c8ff7a` description) instead of black, title 24 / description 16 instead of 25 / 20. Set `AppTour.defaults` to restore the old look:
   ```ts
   AppTour.defaults = { outerCircleColor: 'black', descriptionTextColor: 'white', titleTextSize: 25, descriptionTextSize: 20, innerCircleRadius: 50 };
   ```
