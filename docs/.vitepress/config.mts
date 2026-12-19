@@ -12,7 +12,7 @@ export default defineConfig({
   srcExclude: ['README.md', 'REVIEW.md'],
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/nativescript-app-tour/logo.png' }],
-    ['meta', { name: 'theme-color', content: '#628200' }],
+    ['meta', { name: 'theme-color', content: '#2a8f00' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'nativescript-app-tour: spotlight tours for NativeScript' }],
     ['meta', { property: 'og:description', content: 'Point at any view, explain it, move on. Android and iOS, no native dependencies.' }],

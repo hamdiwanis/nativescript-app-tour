@@ -1,39 +1,39 @@
 /* nativescript-app-tour brand: the logo's greens. */
 :root {
-  --vp-c-brand-1: #4f6b00;
-  --vp-c-brand-2: #628200;
-  --vp-c-brand-3: #84bd00;
-  --vp-c-brand-soft: rgba(132, 189, 0, 0.16);
+  --vp-c-brand-1: #037a33;
+  --vp-c-brand-2: #2a8f00;
+  --vp-c-brand-3: #4fb406;
+  --vp-c-brand-soft: rgba(79, 180, 6, 0.16);
 
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #4f6b00 10%, #84bd00 60%, #b5e04a);
-  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(132, 189, 0, 0.5) 30%, rgba(227, 249, 156, 0.6));
+  --vp-home-hero-name-background: linear-gradient(120deg, #037a33 10%, #4fb406 60%, #a4ea4a);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(79, 180, 6, 0.5) 30%, rgba(227, 249, 156, 0.6));
   --vp-home-hero-image-filter: blur(56px);
 
-  --vp-button-brand-bg: #628200;
-  --vp-button-brand-hover-bg: #6f9300;
-  --vp-button-brand-active-bg: #4f6b00;
+  --vp-button-brand-bg: #2a8f00;
+  --vp-button-brand-hover-bg: #3aa300;
+  --vp-button-brand-active-bg: #037a33;
   --vp-button-brand-text: #fff;
   --vp-button-brand-hover-text: #fff;
   --vp-button-brand-active-text: #fff;
 }
 
 .dark {
-  --vp-c-brand-1: #a6d93a;
-  --vp-c-brand-2: #84bd00;
-  --vp-c-brand-3: #628200;
-  --vp-c-brand-soft: rgba(132, 189, 0, 0.18);
-  --vp-c-bg: #0d1007;
-  --vp-c-bg-alt: #11150a;
-  --vp-c-bg-soft: #171c0f;
-  --vp-c-bg-elv: #171c0f;
-  --vp-button-brand-bg: #84bd00;
-  --vp-button-brand-hover-bg: #95cc14;
-  --vp-button-brand-active-bg: #6f9e00;
-  --vp-button-brand-text: #142000;
-  --vp-button-brand-hover-text: #142000;
-  --vp-button-brand-active-text: #142000;
-  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(132, 189, 0, 0.45) 30%, rgba(98, 130, 0, 0.35));
+  --vp-c-brand-1: #8ee21f;
+  --vp-c-brand-2: #4fb406;
+  --vp-c-brand-3: #2a8f00;
+  --vp-c-brand-soft: rgba(79, 180, 6, 0.18);
+  --vp-c-bg: #070e0a;
+  --vp-c-bg-alt: #09130d;
+  --vp-c-bg-soft: #0f1a13;
+  --vp-c-bg-elv: #0f1a13;
+  --vp-button-brand-bg: #4fb406;
+  --vp-button-brand-hover-bg: #6cd11a;
+  --vp-button-brand-active-bg: #3aa300;
+  --vp-button-brand-text: #002a10;
+  --vp-button-brand-hover-text: #002a10;
+  --vp-button-brand-active-text: #002a10;
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(79, 180, 6, 0.45) 30%, rgba(98, 130, 0, 0.35));
 }
 
 @media (min-width: 640px) {
@@ -68,7 +68,7 @@
 
 /* Hero text: a slow shimmer */
 .VPHero .text {
-  background: linear-gradient(100deg, var(--vp-c-text-1) 40%, #84bd00 50%, var(--vp-c-text-1) 60%);
+  background: linear-gradient(100deg, var(--vp-c-text-1) 40%, #4fb406 50%, var(--vp-c-text-1) 60%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -280,8 +280,8 @@
   width: 100%;
   max-width: 240px;
   border-radius: 28px;
-  border: 6px solid #12170a;
-  box-shadow: 0 24px 60px -30px rgb(49 74 0 / 0.55);
+  border: 6px solid #0a1510;
+  box-shadow: 0 24px 60px -30px rgb(0 100 39 / 0.55);
 }
 .at-shots figcaption {
   margin-top: 10px;
@@ -293,5 +293,5 @@
   max-width: 280px;
   margin: 16px auto;
   border-radius: 28px;
-  border: 6px solid #12170a;
+  border: 6px solid #0a1510;
 }
