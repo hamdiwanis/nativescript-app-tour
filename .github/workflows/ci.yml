@@ -35,6 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # The NativeScript doctor wants the emulator package, which the runner lacks.
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator > /dev/null
       - run: npm ci
       - run: npm run build
       - run: npm ci
