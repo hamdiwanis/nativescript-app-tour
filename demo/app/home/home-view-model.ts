@@ -23,7 +23,7 @@ export class HomeViewModel extends Observable {
         { view: this.view('search'), title: 'Search', description: 'Find any message, person or file from here.' },
         { view: this.view('avatar'), title: 'Your account', description: 'Profile, notifications and sign out.' },
         { view: this.view('message'), title: 'Messages', description: 'Swipe a message to archive it.' },
-        { view: this.view('compose'), title: 'Write', description: 'Start a new message.', outerCircleColor: '#314a00' },
+        { view: this.view('compose'), title: 'Write', description: 'Start a new message.', outerCircleColor: '#006427' },
         { view: this.view('tab-stats'), title: 'Stats', description: 'See how your week went.' },
       ],
       this.handlers('guided'),
@@ -37,7 +37,7 @@ export class HomeViewModel extends Observable {
   classic() {
     const stops: TourStop[] = [
       { view: this.view('search'), title: 'Feature 1', description: 'Tap the circle to continue.', dismissable: true },
-      { view: this.view('compose'), title: 'Feature 2', description: 'Custom colours per stop.', outerCircleColor: '#e3f99c', titleTextColor: '#142000', descriptionTextColor: '#314a00', innerCircleColor: '#84bd00', rippleColor: '#314a00' },
+      { view: this.view('compose'), title: 'Feature 2', description: 'Custom colours per stop.', outerCircleColor: '#c8ff7a', titleTextColor: '#002a10', descriptionTextColor: '#006427', innerCircleColor: '#4fb406', rippleColor: '#006427' },
       { view: this.view('avatar'), title: 'Feature 3', description: 'Fixed circle sizes.', innerCircleRadius: 40, outerCircleRadius: 260 },
     ];
     // 1.x event names still work.

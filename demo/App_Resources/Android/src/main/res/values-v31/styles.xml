@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 12+ draws its own splash: the app icon on this colour. -->
+    <style name="AppTheme" parent="AppThemeBase29">
+        <item name="android:windowSplashScreenBackground">#f3f8f2</item>
+    </style>
+</resources>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.1
+
+- Default colours now match the logo: circle `#037a33` (was `#4f6b00`), description `#c8ff7a` (was `#e3f99c`). Set `outerCircleColor` and `descriptionTextColor` in `AppTour.defaults` to keep the old ones.
+- Demo app and docs screenshots in the new colours; demo app icon from the logo.
+
 ## 5.0.0
 
 Rewritten for current NativeScript. 4.x code keeps working; see [Upgrading from 4.x](https://hamdiwanis.github.io/nativescript-app-tour/project/migration) for the behaviour changes.

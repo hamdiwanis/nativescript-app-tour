@@ -97,7 +97,7 @@ export async function startTour(page: Page) {
   const tour = new AppTour(
     [
       { view: page.getViewById('search'), title: 'Search', description: 'Find anything from here.' },
-      { view: page.getViewById('compose'), title: 'Write', description: 'Start a new message.', outerCircleColor: '#314a00' },
+      { view: page.getViewById('compose'), title: 'Write', description: 'Start a new message.', outerCircleColor: '#006427' },
     ],
     {
       onStep: (i) => console.log('moved past stop', i),
@@ -110,7 +110,7 @@ export async function startTour(page: Page) {
 }
 ```
 
-App-wide defaults are optional: `AppTour.defaults = { outerCircleColor: '#314a00' }`.
+App-wide defaults are optional: `AppTour.defaults = { outerCircleColor: '#006427' }`.
 
 ## Documentation
 

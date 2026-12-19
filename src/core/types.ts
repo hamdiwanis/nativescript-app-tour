@@ -29,7 +29,7 @@ export interface TourStopStyle {
   descriptionTextSize?: number;
   /** Description colour. Default white at 90%. */
   descriptionTextColor?: string;
-  /** Colour of the big circle behind the text. Default `#4f6b00`. */
+  /** Colour of the big circle behind the text. Default `#037a33`. */
   outerCircleColor?: string;
   /** Opacity of the big circle, 0 to 1. Default 0.96. */
   outerCircleOpacity?: number;
