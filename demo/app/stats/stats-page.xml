@@ -1,0 +1,16 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo">
+  <ActionBar title="Stats" />
+  <StackLayout>
+    <Label text="Messages this week" class="section" />
+    <GridLayout id="chart" columns="*, *, *, *, *, *, *" class="bars">
+      <StackLayout col="0" class="bar" height="40%" />
+      <StackLayout col="1" class="bar" height="65%" />
+      <StackLayout col="2" class="bar" height="50%" />
+      <StackLayout col="3" class="bar" height="85%" />
+      <StackLayout col="4" class="bar" height="70%" />
+      <StackLayout col="5" class="bar" height="95%" />
+      <StackLayout col="6" class="bar" height="60%" />
+    </GridLayout>
+    <Label id="streak" text="12-day streak" class="card card-title" />
+  </StackLayout>
+</Page>

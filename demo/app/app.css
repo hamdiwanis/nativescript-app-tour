@@ -1,1 +1,129 @@
-﻿@import '~nativescript-theme-core/css/core.light.css';
+/* Demo app: the logo's greens. */
+Page {
+  background-color: #f6f8f1;
+  color: #1b1f27;
+  font-size: 15;
+}
+.header {
+  padding: 8 20 12 20;
+}
+.h1 {
+  font-size: 30;
+  font-weight: bold;
+  color: #142000;
+}
+.avatar {
+  width: 44;
+  height: 44;
+  border-radius: 22;
+  background-color: #84bd00;
+  color: #142000;
+  font-weight: bold;
+  text-align: center;
+  vertical-align: middle;
+}
+.search {
+  margin: 0 20 8 20;
+  padding: 12 16;
+  border-radius: 12;
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e6e8df;
+  color: #8b9286;
+}
+.card {
+  margin: 6 20;
+  padding: 14 16;
+  border-radius: 14;
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e6e8df;
+}
+.card-title {
+  font-weight: bold;
+  font-size: 16;
+}
+.muted {
+  color: #6b7267;
+  font-size: 13;
+}
+.section {
+  margin: 18 20 4 20;
+  font-size: 13;
+  font-weight: bold;
+  color: #4f6b00;
+  text-transform: uppercase;
+  letter-spacing: 0.08;
+}
+.tour-btn {
+  margin: 4 20;
+  padding: 12 16;
+  border-radius: 12;
+  background-color: #628200;
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: none;
+  text-align: left;
+}
+.tour-btn.alt {
+  background-color: #e3f99c;
+  color: #314a00;
+}
+.log {
+  margin: 8 20 96 20;
+  padding: 12 14;
+  border-radius: 12;
+  background-color: #12170a;
+  color: #c6ec6a;
+  font-family: monospace;
+  font-size: 12;
+}
+.fab {
+  width: 60;
+  height: 60;
+  margin: 0 20 16 0;
+  border-radius: 30;
+  background-color: #628200;
+  color: #ffffff;
+  font-size: 30;
+  text-align: center;
+  vertical-align: middle;
+  box-shadow: 0 6 16 rgba(49, 74, 0, 0.35);
+}
+.tabs {
+  padding: 10 0 6 0;
+  background-color: #ffffff;
+  border-top-width: 1;
+  border-top-color: #e6e8df;
+}
+.tab {
+  text-align: center;
+  font-size: 12;
+  color: #6b7267;
+}
+.tab.on {
+  color: #4f6b00;
+  font-weight: bold;
+}
+.bars {
+  margin: 12 20;
+  padding: 16;
+  height: 220;
+  border-radius: 14;
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e6e8df;
+}
+.bar {
+  border-radius: 4;
+  background-color: #84bd00;
+  margin: 0 4;
+  vertical-align: bottom;
+}
+.modal {
+  padding: 24 0;
+  background-color: #f6f8f1;
+}
+.modal .h1 {
+  margin: 0 20 12 20;
+}

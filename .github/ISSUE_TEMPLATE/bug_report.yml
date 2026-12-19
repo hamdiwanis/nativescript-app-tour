@@ -1,0 +1,41 @@
+name: Bug report
+description: A tour that misbehaves, crashes, or doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Security problems: please use [private reporting](https://github.com/hamdiwanis/nativescript-app-tour/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest stops array and layout that show it
+      render: ts
+  - type: input
+    id: version
+    attributes:
+      label: nativescript-app-tour version
+      placeholder: 5.0.0
+    validations:
+      required: true
+  - type: input
+    id: nativescript
+    attributes:
+      label: "@nativescript/core version and flavour"
+      placeholder: 9.1.0, plain TypeScript / Angular / Vue / Svelte / React
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Platform, OS version and device
+      placeholder: Android 15 on Pixel 8, iOS 26 simulator
+    validations:
+      required: true

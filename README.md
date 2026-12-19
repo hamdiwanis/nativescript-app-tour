@@ -1,228 +1,139 @@
-<h1 align="center">
-     NativeScript App Tour<br/><br/>
-<img src="https://raw.githubusercontent.com/KeepSafe/TapTargetView/master/.github/video.gif" width="280" height="498" />
-<img src="https://github.com/aromajoin/material-showcase-ios/blob/master/art/material-showcase.gif" width="280" height="498" />
-</h1>
+<p align="center">
+  <a href="https://hamdiwanis.github.io/nativescript-app-tour/">
+    <img src="https://raw.githubusercontent.com/hamdiwanis/nativescript-app-tour/master/logo.png" alt="nativescript-app-tour" width="140">
+  </a>
+</p>
 
-> Note: This Plugin based on [MaterialShowcase for IOS](https://github.com/hamdiwanis/material-showcase-ios) and [TapTargetView for Android](https://github.com/KeepSafe/TapTargetView) .
+<h1 align="center">nativescript-app-tour</h1>
+
+<h3 align="center">Spotlight tours for NativeScript</h3>
+
+<p align="center">
+  Point at any view, explain it, move on.<br>
+  Android and iOS, any flavour, with no native dependencies.
+</p>
+
+<p align="center">
+  <a href="https://github.com/hamdiwanis/nativescript-app-tour/actions/workflows/ci.yml"><img src="https://github.com/hamdiwanis/nativescript-app-tour/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/nativescript-app-tour"><img src="https://img.shields.io/npm/v/nativescript-app-tour?color=628200" alt="npm"></a>
+  <img src="https://img.shields.io/badge/nativescript-8%2B-65adf1" alt="NativeScript 8+">
+  <img src="https://img.shields.io/badge/native%20dependencies-0-628200" alt="No native dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License: Apache 2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://hamdiwanis.github.io/nativescript-app-tour/"><b>Documentation</b></a> ·
+  <a href="https://hamdiwanis.github.io/nativescript-app-tour/getting-started">Getting started</a> ·
+  <a href="https://hamdiwanis.github.io/nativescript-app-tour/project/migration">Upgrading from 4.x</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hamdiwanis/nativescript-app-tour/master/docs/public/screens/ios-avatar.png" alt="A stop on iOS" width="240">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/hamdiwanis/nativescript-app-tour/master/docs/public/screens/android-pages.png" alt="A stop on Android, on another page" width="240">
+</p>
+
+---
+
+```ts
+new AppTour(
+  [
+    { view: page.getViewById('search'), title: 'Search', description: 'Find anything from here.' },
+    { view: page.getViewById('compose'), title: 'Write', description: 'Start a new message.' },
+  ],
+  { onFinish: () => console.log('done') },
+  { buttons: true },
+).showOnce('welcome');
+```
+
+## Why nativescript-app-tour?
+
+A circle around a button is an afternoon's work. A tour that holds up in a real app is not: views aren't laid out yet or live on another page, text runs under the notch, Android and iOS need two implementations with two sets of bugs, and the tour shows again on every launch.
+
+| | Hand-rolled tour | **nativescript-app-tour** |
+|---|---|---|
+| Views that aren't laid out yet, or on another page | breaks | **waits, navigates** |
+| Text near the notch or a screen edge | runs off screen | **stays in the safe area** |
+| Android and iOS | two codebases | **one layout, one state machine** |
+| Next / Back / Skip, translated, RTL | – | **`buttons`, `rtl`** |
+| Shows once per user | – | **`showOnce()`** |
+
+## Features
+
+- **Tap-target spotlight.** A circle grows around the view, the target pulses, the text sits above or below it. Long targets get a rounded shape that hugs them.
+- **Next, Back, Skip.** Optional buttons and a step counter, with translatable labels.
+- **Across pages.** `before` hooks navigate, scroll or switch tabs; views can be looked up when their stop comes.
+- **Shows once.** Remembers who finished or skipped a tour; `show()` resolves with how it ended.
+- **Any target.** NativeScript views, Angular / Vue / Svelte / React refs, native views, or a rectangle (for ActionBar items).
+- **Accessible.** Screen reader announcements, reduced motion, Android back button, RTL.
+- **No native dependencies.** Drawn with plain Android views and UIKit: no Gradle repository, no CocoaPods, no Swift version clash.
 
 ## Installation
-For NS8+:
 
-```bash
-tns plugin add nativescript-app-tour
+```sh
+npm install nativescript-app-tour
 ```
 
-For NS7+:
+Requires NativeScript 8 or newer.
 
-```bash
-tns plugin add nativescript-app-tour@3.1.0
+## Quick start
+
+Give the views an `id`:
+
+```xml
+<Label id="search" text="Search mail" />
+<Button id="compose" text="+" />
 ```
 
-For older NS versions:
+Show the tour:
 
-```bash
-tns plugin add nativescript-app-tour@2.0.2
-```
+```ts
+import { Page } from '@nativescript/core';
+import { AppTour } from 'nativescript-app-tour';
 
-### Usage
-```html
-<Label id="feat1" text="Feature 1"></Label>
-<Label id="feat2" text="Feature 2"></Label>
-<Button text="start" tap="{{ startTour }}"></Button>
-```
+export async function startTour(page: Page) {
+  const tour = new AppTour(
+    [
+      { view: page.getViewById('search'), title: 'Search', description: 'Find anything from here.' },
+      { view: page.getViewById('compose'), title: 'Write', description: 'Start a new message.', outerCircleColor: '#314a00' },
+    ],
+    {
+      onStep: (i) => console.log('moved past stop', i),
+      onCancel: (i) => console.log('skipped at', i),
+    },
+    { buttons: true },
+  );
 
-```
-startTour(){
-
-    const stops: TourStop[] = [
-        {
-            view: this.page.getViewById("feat1"),
-            title: 'Feature 1',
-            description: "Feature 1 Description",
-            dismissable: true
-        },
-        {
-            view: this.page.getViewById("feat2"),
-            title: 'Feature 2',
-            description: 'Feature 2 Description',
-            outerCircleColor: 'orange',
-            rippleColor: 'black'
-        }
-    ];
-
-    const handlers: TourEvents = {
-        finish() {
-            console.log('Tour finished');
-        },
-        onStep(lastStopIndex) {
-            console.log('User stepped', lastStopIndex);
-        },
-        onCancel(lastStopIndex) {
-            console.log('User cancelled', lastStopIndex);
-        }
-    }
-
-    this.tour = new AppTour(stops, handlers);
-    this.tour.show();
+  const { completed } = await tour.show();
 }
 ```
 
-see the demo project for more info.
+App-wide defaults are optional: `AppTour.defaults = { outerCircleColor: '#314a00' }`.
 
-### Angular
-also in angular you can get a refrence to the target view using ```@ViewChild``` decorator as next
-```html
-<Label #feat1 text="Feature 1"></Label>
-<Label #feat2 text="Feature 2"></Label>
-<Button text="start" tap="{{ startTour }}"></Button>
-```
+## Documentation
 
-```
-@ViewChild('feat1') feat1: ElementRef;
-@ViewChild('feat2') feat2: ElementRef;
-
-startTour(){
-
-    const stops: TourStop[] = [
-        {
-            view: this.feat1.nativeElement,
-            title: 'Feature 1',
-            description: "Feature 1 Description",
-            dismissable: true
-        },
-        {
-            view: this.feat2.nativeElement,
-            title: 'Feature 2',
-            description: 'Feature 2 Description',
-            outerCircleColor: 'orange',
-            rippleColor: 'black'
-        }
-    ];
-
-    const handlers: TourEvents = {
-        finish() {
-            console.log('Tour finished');
-        },
-        onStep(lastStopIndex) {
-            console.log('User stepped', lastStopIndex);
-        },
-        onCancel(lastStopIndex) {
-            console.log('User cancelled', lastStopIndex);
-        }
-    }
-
-    this.tour = new AppTour(stops, handlers);
-    this.tour.show();
-}
-```
-
-### Vue
-While for Angular the {N} view representations of a referenced ViewChild is in the `.nativeElement` property, the naming in {N}-vue is a little confusing, since the {N} view of a referenced child is in `.nativeView`. Meaning that:
-- `this.$ref.feat1` return the vue view of the child object
-- `this.$ref.feat1.nativeView` returns the {N} view, **which we need to pass as a `stop.view`**
-- (`this.$ref.feat1.nativeView.nativeView` returns the _actual_ native view)
-```html
-<Label ref="feat1" text="Feature 1"></Label>
-<Label ref="feat2" text="Feature 2"></Label>
-<Button text="start" @tap="startTour"></Button>
-```
-
-```
-startTour(){
-
-    const stops = [
-        {
-            view: this.$ref.feat1.nativeView,
-            title: 'Feature 1',
-            description: "Feature 1 Description",
-            dismissable: true
-        },
-        {
-            view: this.$ref.feat2.nativeView,
-            title: 'Feature 2',
-            description: 'Feature 2 Description',
-            outerCircleColor: 'orange',
-            rippleColor: 'black'
-        }
-    ];
-
-    const handlers = {
-        finish() {
-            console.log('Tour finished');
-        },
-        onStep(lastStopIndex) {
-            console.log('User stepped', lastStopIndex);
-        },
-        onCancel(lastStopIndex) {
-            console.log('User cancelled', lastStopIndex);
-        }
-    }
-
-    this.tour = new AppTour(stops, handlers);
-    this.tour.show();
-}
-```
-
-### Special cases on Android (ActionBar, TabView)
-There are some special {N} UI Elements that cannot be accessed by simply using the {N} view of these objects, because it will result in an error `Cannot convert object to Landroid/view/View`.
-
-An example for that is `<ActionBar>` and `<ActionItem>`. To access these, one has to find the nativeView by searching the right child of a referenced objects parent:
-
-```
-const stops = [{
-    view: page.getViewById("actionItem").parent.nativeView.getChildAt(0).getChildAt(0),
-    title: "Action Item",
-    description: "Some Description"
-}]
-```
-This is similar for `<TabView>` and `<TabViewItem>` and might also be for other special items.
-## API
-
-### TourStop
-|Param| Description | type | default |
-|---|---|---|---|
-| view (required) | nativescript view ref | View | none |
-| title | stop title | string | title |
-| titleTextSize| title Text Size | number| 25|
-| titleTextColor| title Text Color| string| white|
-| description| stop description | string| description|
-| descriptionTextSize| description Text Size| number| 20|
-| descriptionTextColor| description Text Color| string| white|
-| outerCircleOpacity| outer Circle background opacity| number| 0.96|
-| outerCircleColor| outer Circle background Color | string| black|
-| innerCircleColor| circle around target view background Color | string| white|
-| rippleColor (ios only)| target Circle ripple Color| string| white|
-| innerCircleRadius|circle around target view raduis| number| 50|
-| dismissable| can the tour canceled by taping outside of target view | boolean| false|
-
-### AppTour
-|Method| Description |
+| | |
 |---|---|
-|constructor | AppTour(stops) |
-|show() | start the tour|
-|reset()| reset the tour to play it again|
+| [Getting started](https://hamdiwanis.github.io/nativescript-app-tour/getting-started) | Install, first tour, events, show once |
+| [Guides](https://hamdiwanis.github.io/nativescript-app-tour/guide/targets) | Targets, buttons, styling, tours across pages, show once, events, accessibility and RTL |
+| [Reference](https://hamdiwanis.github.io/nativescript-app-tour/reference/app-tour) | `AppTour`, stop options, tour options |
+| [Upgrading from 4.x](https://hamdiwanis.github.io/nativescript-app-tour/project/migration) | 4.x code keeps working; the behaviour changes |
+| [Demo app](demo) | Every feature, on Android and iOS |
 
-### Tour Events
+## Contributing
 
-This plugin has 3 events,
-finish(): void => triggered once the tour finishes
-onStep(lastStepIndex): void => triggered once per step when target is tapped
-onCancel(lastStepIndex): void => triggered once when user dismisses the tour by tapping outside in a dismissable tour
+Bug reports, fixes and docs are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); for security problems, see [SECURITY.md](SECURITY.md). This project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Defaults
-> Note: If you use the same configs (colors, sizes,..etc) in all stops customize the defaults instead using AppTour defaults property which is basicly a TourStop :+1: .
+```sh
+npm install
+npm test             # unit tests
+npm run build        # the package, in dist/nativescript-app-tour
+npm run demo:ios     # or demo:android (run npm install in demo/ first)
+npm run docs:dev     # docs at http://localhost:5173/nativescript-app-tour/
+```
 
-## Next
-- [x] add events.
-- [ ] add more options to TourStop.
+## License
 
-## Contribute
-if you want to help improve the plugin you can consider it yours and make as PRs as you want :)
-
-## Get Help
-Please, use [github issues](https://github.com/hamdiwanis/nativescript-app-tour/issues) strictly for [reporting bugs](CONTRIBUTING.md#reporting-bugs) or [requesting features](CONTRIBUTING.md#requesting-new-features).
-
-## Contact
-Twitter: [hamdiwanis](https://twitter.com/hamdiwanis)  \
-Email: hamdiwanis@hotmail.com
+nativescript-app-tour is licensed under the [Apache License 2.0](LICENSE).

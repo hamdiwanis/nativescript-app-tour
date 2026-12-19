@@ -1,0 +1,49 @@
+# Publishes to npm when a GitHub release is published.
+# No token: npm trusts this workflow through OIDC (trusted publishing),
+# and adds a provenance statement to the package.
+#
+# To release: bump "version" in src/package.json,
+# update CHANGELOG.md, merge, then create a release tagged v<version>.
+name: release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # lets npm verify this workflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@^11.5.1
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check the tag matches the package version
+        run: |
+          version=$(node -p "require('./dist/nativescript-app-tour/package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match package version $version"
+            exit 1
+          fi
+      - name: Publish
+        working-directory: dist/nativescript-app-tour
+        run: |
+          version=$(node -p "require('./package.json').version")
+          case "$version" in
+            *-*) npm publish --access public --tag next ;;
+            *)   npm publish --access public ;;
+          esac

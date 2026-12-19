@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ee21f"/>
+      <stop offset="0.55" stop-color="#4fb406"/>
+      <stop offset="1" stop-color="#2a8f00"/>
+    </linearGradient>
+    <linearGradient id="right" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16a04a"/>
+      <stop offset="0.5" stop-color="#037a33"/>
+      <stop offset="1" stop-color="#006427"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.12"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f2"/>
+      <stop offset="0.5" stop-color="#b9c0b6"/>
+      <stop offset="1" stop-color="#eef1ec"/>
+    </linearGradient>
+    <clipPath id="box"><rect x="6" y="6" width="388" height="388" rx="92"/></clipPath>
+    <clipPath id="dial-clip"><circle cx="200" cy="200" r="146"/></clipPath>
+  </defs>
+
+  <!-- rounded box, split light / dark down the middle -->
+  <g clip-path="url(#box)">
+    <rect x="6" y="6" width="194" height="388" fill="url(#left)"/>
+    <rect x="200" y="6" width="194" height="388" fill="url(#right)"/>
+  </g>
+  <rect x="7" y="7" width="386" height="386" rx="91" fill="none" stroke="#c8ff7a" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- dial -->
+  <g clip-path="url(#dial-clip)">
+    <rect x="54" y="54" width="146" height="292" fill="#3aa300"/>
+    <rect x="200" y="54" width="146" height="292" fill="#047532"/>
+    <circle cx="200" cy="200" r="146" fill="url(#dial)"/>
+  </g>
+  <circle cx="200" cy="200" r="146" fill="none" stroke="url(#ring)" stroke-width="4"/>
+
+  <!-- needle, pointing north-east -->
+  <g transform="translate(200 200) rotate(45)">
+    <path d="M0 -129 32 0 0 0Z" fill="#d9ded6"/>
+    <path d="M0 -129 -32 0 0 0Z" fill="#ffffff"/>
+    <path d="M0 129 32 0 0 0Z" fill="#b8e0bf"/>
+    <path d="M0 129 -32 0 0 0Z" fill="#e2f4e3"/>
+    <circle r="13" fill="#dfe3dc"/>
+    <circle r="9" fill="#0a8a3a"/>
+    <circle cx="-2.5" cy="-2.5" r="3" fill="#5fd07f" opacity="0.7"/>
+  </g>
+</svg>

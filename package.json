@@ -1,0 +1,26 @@
+{
+  "name": "nativescript-app-tour-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && cp src/package.json src/index.d.ts README.md LICENSE CHANGELOG.md dist/nativescript-app-tour/",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "demo:ios": "npm run build && npm --prefix demo run ios",
+    "demo:android": "npm run build && npm --prefix demo run android",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
+  },
+  "packageManager": "npm@11.21.3",
+  "devDependencies": {
+    "@nativescript/core": "~9.1.0",
+    "@nativescript/types": "~9.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.22.3"
+  }
+}
