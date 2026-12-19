@@ -1,8 +1,0 @@
-repositories {
-    jcenter()
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    implementation 'com.github.shiv19:TapTargetView:-SNAPSHOT'
-}

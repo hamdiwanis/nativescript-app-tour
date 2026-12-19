@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "declaration": true,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": false,
+    "rootDir": "src",
+    "outDir": "dist/nativescript-app-tour",
+    "types": []
+  },
+  "files": ["references.d.ts"],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/index.d.ts"]
+}

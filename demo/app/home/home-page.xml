@@ -1,0 +1,38 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo" actionBarHidden="true">
+  <GridLayout rows="auto, auto, *, auto">
+    <GridLayout row="0" columns="*, auto" class="header">
+      <Label text="Inbox" class="h1" verticalAlignment="center" />
+      <Label col="1" id="avatar" text="HW" class="avatar" />
+    </GridLayout>
+
+    <Label row="1" id="search" text="Search mail" class="search" />
+
+    <ScrollView row="2">
+      <StackLayout>
+        <StackLayout id="message" class="card">
+          <Label text="Welcome aboard" class="card-title" />
+          <Label text="Tap a tour below to see every feature of nativescript-app-tour." class="muted" textWrap="true" />
+        </StackLayout>
+
+        <Label text="Tours" class="section" />
+        <Button text="Guided tour: buttons, counter, all stops" tap="{{ guided }}" class="tour-btn" />
+        <Button text="Classic 1.x tour: tap the target" tap="{{ classic }}" class="tour-btn alt" />
+        <Button text="Across pages: before() and lazy views" tap="{{ acrossPages }}" class="tour-btn alt" />
+        <Button text="Right to left, translated" tap="{{ rtl }}" class="tour-btn alt" />
+        <Button text="{{ onceLabel }}" tap="{{ once }}" class="tour-btn alt" />
+        <Button text="Inside a modal" tap="{{ modal }}" class="tour-btn alt" />
+
+        <Label text="Events" class="section" />
+        <Label text="{{ log }}" class="log" textWrap="true" />
+      </StackLayout>
+    </ScrollView>
+
+    <Label row="2" id="compose" text="+" class="fab" horizontalAlignment="right" verticalAlignment="bottom" />
+
+    <GridLayout row="3" columns="*, *, *" class="tabs">
+      <Label col="0" id="tab-inbox" text="Inbox" class="tab on" />
+      <Label col="1" id="tab-stats" text="Stats" class="tab" tap="{{ openStats }}" />
+      <Label col="2" id="tab-settings" text="Settings" class="tab" />
+    </GridLayout>
+  </GridLayout>
+</Page>

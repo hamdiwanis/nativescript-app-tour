@@ -1,0 +1,7 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" shownModally="onShownModally">
+  <StackLayout class="modal">
+    <Label text="New filter" class="h1" />
+    <Label id="filter-name" text="Name: From my team" class="search" />
+    <Label id="filter-save" text="Save filter" class="tour-btn" tap="onClose" />
+  </StackLayout>
+</Page>
